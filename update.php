@@ -10,7 +10,7 @@ $urls = [
     "worldwide" => "https://endpoints.office.com/endpoints/worldwide?clientrequestid=",
     "china"     => "https://endpoints.office.com/endpoints/China?clientrequestid=",
     "us_gov_dod"    => "https://endpoints.office.com/endpoints/USGOVDoD?clientrequestid=",
-    "us_gov_gcc"       => "https://endpoints.office.com/endpoints/USGOVGCCHigh?clientrequestid="
+    "us_gov_gcc"       => "https://endpoints.office.com/endpoints/USGOVGCCHigh?clientrequestid=",
     "france"    => "https://endpoints.office.com/endpoints/france?clientrequestid=",
     "germany"    => "https://endpoints.office.com/endpoints/germany?clientrequestid=",
  ];

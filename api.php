@@ -48,7 +48,7 @@ function locate($ip, $geo, &$cache){
 function resolveDomainToIP($domain, $maxDepth = 5, $cacheTime = 3600) {
     // Poista wildcard ja "autodiscover." prefix
     $domainClean = preg_replace('/^\*\./', '', $domain);
-    $domainClean = preg_replace('/^autodiscover\./i', '', $domain);
+    $domainClean = preg_replace('/^autodiscover\./i', '', $domainClean);
 
     // Välimuistihakemisto
     $cacheDir = __DIR__ . '/data/dns_cache';
