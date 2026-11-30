@@ -33,7 +33,6 @@ h1, h2, h3 {
 ======================= */
 #filters {
     text-align: center;
-    max-width: 1200px;
     margin: 0 auto 20px auto;
     padding: 15px 20px;
     background: #fff;
@@ -82,8 +81,14 @@ h1, h2, h3 {
     text-align: center;
 }
 
-#countries, #domains {
-    max-width: 1200px;
+/* Taulukot ovat muuta sisältöä leveämpiä */
+#filters, #countries, #areas, #domains {
+    width: calc(100% - 32px);
+    max-width: 1800px;
+    box-sizing: border-box;
+}
+
+#countries, #areas, #domains {
     margin: 0 auto 40px auto;
     overflow-x: auto;
     background: #fff;
@@ -104,10 +109,13 @@ th, td {
 
 th {
     background: #f0f2f5;
-    cursor: pointer;
     position: sticky;
     top: 0;
     z-index: 1;
+}
+
+th[data-col] {
+    cursor: pointer;
 }
 
 tr:hover {
@@ -210,20 +218,37 @@ a:hover {
 </tr>
 </tbody>
 </table>
-<br /><small>Data source: <a href="https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-endpoints?view=o365-worldwide" target="_blank" rel="nofollow">endpoints published by Microsoft</a>, updated 1.10.2026. Check <a href="https://endpoints.office.com/version?ClientRequestId=b10c5ed1-bad1-445f-b386-b919946339a7" target="_blank" rel="nofollow">latest version dates</a>.</small>
+<br /><small>Data source: <a href="https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-endpoints?view=o365-worldwide" target="_blank" rel="nofollow">endpoints published by Microsoft</a>, updated 30.11.2026. Check <a href="https://endpoints.office.com/version?ClientRequestId=b10c5ed1-bad1-445f-b386-b919946339a7" target="_blank" rel="nofollow">latest version dates</a>.</small>
 </div>
 
 <h2>Endpoint geolocations as countries</h2>
-<div class="contents">The countries of the endpoints are marked on the map based on the geolocation of their IP addresses. This is unofficial information (not confirmed by Microsoft) based on the geolocation services used: <a href="https://lite.ip2location.com/" target="_blank">IP2Location LITE</a> and <a href="https://db-ip.com" target="_blank">DB-IP</a>.</div>
+<div class="contents">The countries of the endpoints are marked on the map based on the geolocation of their IP addresses. This is unofficial information (not confirmed by Microsoft) based on the geolocation services used: <a href="https://lite.ip2location.com/" target="_blank">IP2Location LITE</a> and <a href="https://db-ip.com" target="_blank">DB-IP</a>. IP2Location is used first and DB-IP where IP2Location has no country. An IP range can span several countries; all of them are shown.</div>
+
+<div style="text-align: center; margin: 1em 0;">
+    <label>User country: <select id="userCountry"><option value="">All</option></select></label>
+    <div id="mapLegend" hidden>
+        <p><b>&#9679; Filled marker:</b> observed in DNS answers for networks in the selected country.<br>
+        <b>&#9675; Hollow ring:</b> country of an IP range published by Microsoft (geolocation estimate), not specific to any user country.<br>
+        Neither is a complete list of countries to which data may be transferred.</p>
+    </div>
+</div>
 
 <div id="map"></div>
 
 <h3>International data transfers</h3>
 <div class="contents">According to GDPR personal data may be transferred to <a href="https://european-union.europa.eu/principles-countries-history/eu-countries_en" targe="_blank">EU member states</a>, countries for which the European Commission has made an <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en" target="_blank">adequacy decision</a>, and to the United States, as Microsoft is a participant in the <a href="https://dataprivacyframework.gov/list" target="_blank">Data Privacy Framework</a>. For other countries, a <a href="https://www.edps.europa.eu/data-protection/data-protection/reference-library/international-transfers_en" target="_blank">transfer impact assessment (TIA)</a> should be carried out.</div>
 
+<div class="contents">The tables on countries and domains separate two kinds of information. <b>Microsoft-published</b> means IP ranges listed by Microsoft; Microsoft does not state their countries here, so the countries are geolocation estimates. <b>Observed</b> means addresses returned by DNS in testing, either when this data was generated (only for entries without published ranges) or for networks in the test countries; their locations are also derived and can be wrong. A dash means no information of that kind, not that no transfer takes place.</div>
+
 <div id="countries"></div>
 
+<h3>Possible endpoint locations by service area</h3>
+<div class="contents">Endpoints offered by DNS to networks in a set of test countries. When a country is selected above the map, this table and the map show the locations observed for that country together with the countries of the IP ranges published by Microsoft, which are not user-specific. Observed locations are a minimum set of connection endpoints, not every possible location, and neither kind shows where data is stored. "Microsoft region" comes from the Azure IP Ranges and Service Tags file; "Geolocation estimate" comes from IP geolocation databases and can be wrong. "Global" addresses have no single location.</div>
+<div class="contents"><b>Anycast and Azure Front Door:</b> With anycast, the same IP address is announced from many locations, and network routing usually takes each user to a nearby one. <a href="https://learn.microsoft.com/en-us/azure/frontdoor/front-door-traffic-acceleration" target="_blank" rel="nofollow">Azure Front Door</a> is Microsoft's global entry service, which uses anycast routing: the connection is received at an edge location and then forwarded to the service behind it. A geolocation database can assign only one country to such an address, so that country tells neither which edge location serves you nor where the service or data is. In the table above, addresses that the Service Tags file lists as Front Door frontends are shown as "Global" without a map marker. Other anycast addresses are not detected and may appear as country estimates, also in the other tables on this page.</div>
+<div id="areas"></div>
+
 <h3>Endpoints (selected clouds)</h3>
+<div class="contents">Azure Region comes from Microsoft's Azure IP Ranges and Service Tags file and covers only part of the addresses. Response Header Hints are server or site codes from HTTP responses, observed from a single location. Neither shows where data is stored.</div>
 <input id="search" placeholder="Search domain...">
 
 <div id="domains"></div>
@@ -247,6 +272,20 @@ let heat = L.heatLayer([], { radius:25 }).addTo(map);
 // DATA
 // ===============================
 let allDomains = [];
+const ipOnly = [];      // endpointit, joilla on IP-alueita mutta ei domaineja
+const countryInfo = {}; // maakoodi => {lat, lon, country, gdpr}
+const countryName = cc => countryInfo[cc].country || cc;
+const areaRows = [];    // palvelualueiden havaitut sijainnit kaikista dataseteistä
+const hostObserved = {};  // dataset|palvelualue|host => testimaiden DNS-havainnot
+const publishedRows = [];// Microsoftin julkaisemien IP-alueiden maat palvelualueittain
+const userLayer = L.layerGroup().addTo(map); // merkit, kun käyttäjämaa on valittu
+const evidenceNames = {
+    published: "Published IP range (geolocation estimate)",
+    microsoft_region: "Microsoft region",
+    geo_estimate: "Geolocation estimate",
+    global: "Global",
+    unknown: "Unknown"
+};
 let activeFiles = new Set();
 const fileLayers = {};
 const fileColors = {};
@@ -271,7 +310,8 @@ const currenturl = ["localhost", "127.0.0.1"].includes(window.location.hostname)
     ? "api.php"
     : "data/cache/result_cache.json";
 
-fetch(currenturl)
+// v = tulosrakenteen versio: estää selaimen välimuistissa olevan vanhan muodon käytön
+fetch(currenturl + "?v=4")
 .then(r=>r.json())
 .then(data=>{
     let colorIndex = 0;
@@ -300,54 +340,180 @@ fetch(currenturl)
             activeFiles.add(file);
         }
 
-        // IP MARKERS ja domainit 
+        Object.assign(countryInfo, data.countries);
+
+        (ds.areas || []).forEach(a=>{
+            a.locations.forEach(l=>{
+                areaRows.push({ file: file, service: a.service, ...l });
+                // Domainkohtaiset havainnot domaintaulukkoa varten
+                Object.entries(l.hostSeen || {}).forEach(([host, users])=>{
+                    (hostObserved[file + "|" + a.service + "|" + host] ??= []).push({ cc: l.cc, evidence: l.evidence, users: users });
+                });
+            });
+        });
+
+        // IP MARKERS ja domainit
+        const markerData = {}; // maakoodi => alueet ja palvelut tässä datasetissä
+        const published = {};  // palvelualue + maa => julkaistut alueet
         ds.endpoints.forEach(ep=>{
+            const area = ep.display || ep.service;
+            // Vain CIDR-muotoiset ovat Microsoftin julkaisemia, muut tulevat DNS-hausta
+            ep.ips.filter(ip=>ip.cidr.includes("/")).forEach(ip=>{
+                ip.countries.forEach(c=>{
+                    const p = published[area + "|" + c.cc] ??= { file: file, service: area, cc: c.cc, ranges: new Set() };
+                    p.ranges.add(ip.cidr);
+                });
+            });
             ep.ips.forEach(ip=>{
-                if(ip.geo && ip.geo.lat && ip.geo.lon){
-                    const latlng = [ip.geo.lat, ip.geo.lon];
-                    const country = ip.geo.country || "Unknown";
-                    const gdpr = ip.geo.gdpr || "Unknown";
-                    const servicesForCountry = new Set();
-                    ds.endpoints.forEach(ep2=>{
-                        ep2.ips.forEach(ip2=>{
-                            if(ip2.geo && ip2.geo.country === country && ep2.display) servicesForCountry.add(ep2.display);
-                        });
-                    });
-                    const marker = L.circleMarker(latlng,{
-                        radius:6,
-                        color:fileColors[file],
-                        fillColor:fileColors[file],
-                        fillOpacity:0.8
-                    }).bindTooltip(`
-                        <b>Country:</b> ${country}<br>
-                        <b>GDPR transfer basis:</b> ${gdpr}<br>
-                        <b>Services:</b> ${[...servicesForCountry].join(", ")}
-                    `,{direction:"top",sticky:true, className: "custom-tooltip"});
-                    marker.addTo(fileLayers[file]);
-                }
+                ip.countries.forEach(c=>{
+                    const m = markerData[c.cc] ??= { ranges: new Set(), services: new Set() };
+                    m.ranges.add(ip.cidr);
+                    if(ep.display) m.services.add(ep.display);
+                });
             });
 
+            // Rivit ilman domaineja näkyvät vain maataulukossa
+            if(!ep.urls.length) ipOnly.push({ file: file, ips: ep.ips });
+
             ep.urls.forEach(u=>{
-                const countries = new Set();
+                const regions = new Set();
                 ep.ips.forEach(ip=>{
-                    if(ip.geo && ip.geo.country) countries.add(ip.geo.country);
+                    if(ip.azure) ip.azure.regions.forEach(r=>regions.add(r));
+                    if(ip.azure && ip.azure.tags.includes("AzureFrontDoor.Frontend")) regions.add("Front Door (no fixed region)");
                 });
+                const probe = (ep.probes || {})[u.toLowerCase()];
+                const hints = probe ? Object.entries(probe.hints).map(([k,v])=>`${k}: ${v}`).join(", ") : "";
                 allDomains.push({
+                    azure: [...regions].join(", "),
+                    hints: hints,
                     domain: u,
                     service: ep.display,
                     notes: ep.notes,
                     cat: ep.category,
                     file: file,
-                    country: countries.size>0 ? [...countries].join(", ") : "Unknown"
+                    area: area,
+                    ips: ep.ips
                 });
             });
         });
+
+        Object.values(published).forEach(p=>publishedRows.push(
+            { ...p, evidence: "published", seenFrom: [], unspecific: false, hosts: [] }));
+
+        // Yksi merkki maata kohti; heatmapin paino = alueiden määrä
+        Object.entries(markerData).forEach(([cc, m])=>{
+            const info = countryInfo[cc];
+            if(info.lat == null || info.lon == null) return;
+            const marker = L.circleMarker([info.lat, info.lon],{
+                radius:6,
+                color:fileColors[file],
+                fillColor:fileColors[file],
+                fillOpacity:0.8,
+                weightCount:m.ranges.size
+            }).bindTooltip(`
+                <b>Country:</b> ${countryName(cc)}<br>
+                <b>GDPR transfer basis:</b> ${info.gdpr || "Unknown"}<br>
+                <b>IP ranges:</b> ${m.ranges.size}<br>
+                <b>Services:</b> ${[...m.services].join(", ")}
+            `,{direction:"top",sticky:true, className: "custom-tooltip"});
+            marker.addTo(fileLayers[file]);
+        });
     });
 
+    fillUserCountries();
+    renderAreas();
     updateHeat();
     applyFilters();
 });
 
+
+// ===============================
+// SERVICE AREAS / USER COUNTRY
+// ===============================
+function fillUserCountries(){
+    const select = document.getElementById("userCountry");
+    [...new Set(areaRows.flatMap(r=>r.seenFrom))]
+        .sort((a,b)=>countryName(a).localeCompare(countryName(b)))
+        .forEach(cc=>select.add(new Option(countryName(cc), cc)));
+    select.onchange = function(){
+        updateMapMode();
+        updateHeat();
+        renderAreas();
+        applyFilters();
+    };
+}
+
+function selectedAreaRows(){
+    const user = document.getElementById("userCountry").value;
+    const rows = user
+        ? [...publishedRows, ...areaRows.filter(r=>r.seenFrom.includes(user))]
+        : areaRows;
+    return rows.filter(r=>activeFiles.has(r.file));
+}
+
+// Ilman käyttäjämaata näytetään datasettien merkit, muuten maalle havaitut ja julkaistut sijainnit
+function updateMapMode(){
+    const user = document.getElementById("userCountry").value;
+
+    Object.keys(fileLayers).forEach(file=>{
+        if(!user && activeFiles.has(file)) fileLayers[file].addTo(map);
+        else map.removeLayer(fileLayers[file]);
+    });
+
+    userLayer.clearLayers();
+    document.getElementById("mapLegend").hidden = !user;
+    if(!user) return;
+
+    const markers = {}; // tyyppi + dataset + maa => palvelualueet ja näytön tyypit
+    selectedAreaRows().forEach(r=>{
+        if(!r.cc) return;
+        const hollow = r.evidence === "published";
+        const m = markers[hollow + "|" + r.file + "|" + r.cc] ??=
+            { hollow: hollow, file: r.file, cc: r.cc, services: new Set(), evidence: new Set() };
+        m.services.add(r.service);
+        m.evidence.add(evidenceNames[r.evidence]);
+    });
+
+    Object.values(markers).forEach(m=>{
+        const info = countryInfo[m.cc];
+        if(info.lat == null || info.lon == null) return;
+        L.circleMarker([info.lat, info.lon],{
+            // Ontto rengas on suurempi, jotta se näkyy täytetyn merkin ympärillä
+            radius: m.hollow ? 10 : 6, color:fileColors[m.file], fillColor:fileColors[m.file],
+            fillOpacity: m.hollow ? 0 : 0.8
+        }).bindTooltip(`
+            <b>Country:</b> ${escapeHtml(countryName(m.cc))}<br>
+            <b>Evidence:</b> ${[...m.evidence].join(", ")}<br>
+            <b>Service areas:</b> ${escapeHtml([...m.services].join(", "))}
+        `,{direction:"top",sticky:true, className: "custom-tooltip"}).addTo(userLayer);
+    });
+}
+
+function renderAreas(){
+    const place = r => r.cc ? countryName(r.cc) : (r.evidence === "global" ? "No single location" : "Unknown");
+    const rows = selectedAreaRows().sort((a,b)=>
+        (a.file.localeCompare(b.file)) || a.service.localeCompare(b.service) || place(a).localeCompare(place(b)));
+
+    let html = "<table><thead><tr><th>MS 365 Cloud</th><th>Service Area</th><th>Possible Location</th><th>Evidence</th><th>Observed for Users in</th><th>Domains / Ranges</th></tr></thead><tbody>";
+
+    rows.forEach(r=>{
+        const seen = r.evidence === "published" ? ["Not user-specific"] : r.seenFrom.map(countryName);
+        if(r.unspecific) seen.push("not country-specific");
+        html += `<tr>
+            <td>${escapeHtml(fileToCloudName[r.file] || r.file)}</td>
+            <td>${escapeHtml(r.service)}</td>
+            <td>${escapeHtml(place(r))}</td>
+            <td>${evidenceNames[r.evidence]}${r.baseOnly ? " (parent domain of a wildcard only)" : ""}</td>
+            <td>${escapeHtml(seen.join(", "))}</td>
+            ${r.ranges
+                ? `<td title="${escapeHtml([...r.ranges].join(", "))}">${r.ranges.size} IP range${r.ranges.size !== 1 ? "s" : ""}</td>`
+                : `<td title="${escapeHtml(r.hosts.join(", "))}">${r.hosts.length}</td>`}
+        </tr>`;
+    });
+    html += "</tbody></table>";
+
+    document.getElementById("areas").innerHTML = areaRows.length ? html : "<p>No observations available.</p>";
+}
 
 // ===============================
 // CREATE CHECKBOX IN TABLE
@@ -366,12 +532,12 @@ function createCheckbox(file, ipCount){
 
     document.getElementById(id).onchange = function(){
         if(this.checked){
-            fileLayers[file].addTo(map);
             activeFiles.add(file);
         }else{
-            map.removeLayer(fileLayers[file]);
             activeFiles.delete(file);
         }
+        updateMapMode();
+        renderAreas();
         updateHeat();
         applyFilters();
     };
@@ -386,7 +552,7 @@ function updateHeat(){
         if(map.hasLayer(fileLayers[file])){
             fileLayers[file].eachLayer(l=>{
                 const p = l.getLatLng();
-                points.push([p.lat, p.lng, 1]);
+                points.push([p.lat, p.lng, l.options.weightCount]);
             });
         }
     });
@@ -398,7 +564,9 @@ function updateHeat(){
 // ===============================
 function applyFilters(){
     const q = document.getElementById("search").value.toLowerCase();
-    let filtered = allDomains.filter(d=> d.domain.toLowerCase().includes(q) && activeFiles.has(d.file));
+    const user = document.getElementById("userCountry").value;
+    let filtered = allDomains.filter(d=> d.domain.toLowerCase().includes(q) && activeFiles.has(d.file))
+        .map(d=>domainRow(d, user));
     if(sortColumn){
         filtered.sort((a,b)=>{
             let v1 = a[sortColumn] || "", v2 = b[sortColumn] || "";
@@ -408,49 +576,89 @@ function applyFilters(){
             return 0;
         });
     }
-    renderTable(filtered);
+    renderTable(filtered, user);
 
     // Päivitä countries-taulukko filtteröidyn datan mukaan
-    updateCountriesTable(filtered);
+    updateCountriesTable(filtered, user);
+}
+
+// Domainin testimaiden DNS-havainnot; käyttäjämaan ollessa valittuna vain sille havaitut
+function observationsFor(d, user){
+    const host = d.domain.toLowerCase().replace(/^\*\./, "");
+    return (hostObserved[d.file + "|" + d.area + "|" + host] || [])
+        .filter(o=>!user || o.users.includes(user));
+}
+
+// Microsoftin julkaisemat ovat CIDR-muotoisia, muut tämän palvelimen DNS-haun osoitteita
+const isPublished = ip => ip.cidr.includes("/");
+
+function countryList(ips){
+    const names = new Set();
+    ips.forEach(ip=>{
+        if(ip.countries.length) ip.countries.forEach(c=>names.add(countryName(c.cc)));
+        else names.add("Unknown");
+    });
+    return [...names].sort().join(", ");
+}
+
+function placeName(o){
+    return o.cc ? countryName(o.cc) : (o.evidence === "global" ? "No single location" : "Unknown");
+}
+
+function domainRow(d, user){
+    let observed = [...new Set(observationsFor(d, user).map(placeName))].sort().join(", ");
+    if(observed && d.domain.startsWith("*.")) observed += " (parent domain only)";
+    return {
+        ...d,
+        published: countryList(d.ips.filter(isPublished)),
+        server: countryList(d.ips.filter(ip=>!isPublished(ip))),
+        observed: observed
+    };
 }
 
 // ===============================
 // COUNTRIES TABLE (päivitetään filttereiden mukaan)
 // ===============================
-function updateCountriesTable(filteredDomains){
+function updateCountriesTable(filteredDomains, user){
+    // avain: maakoodi, "" = tuntematon, "global" = ei yhtä sijaintia
     const countriesMap = {};
+    const entry = key => countriesMap[key] ??= { published: new Set(), server: new Set(), observed: false, users: new Set() };
 
-    filteredDomains.forEach(d=>{
-        if(!activeFiles.has(d.file)) return;
-        const countries = d.country.split(",").map(c=>c.trim());
-        countries.forEach(country=>{
-            if(!countriesMap[country]){
-                countriesMap[country] = { count: 0, gdpr: "Unknown" };
-            }
-            countriesMap[country].count += 1;
+    const rows = [...filteredDomains];
+    // Domainittomat rivit mukaan, kun hakuehtoa ei ole
+    if(!document.getElementById("search").value) rows.push(...ipOnly.filter(d=>activeFiles.has(d.file)));
 
-            const layer = fileLayers[d.file];
-            if(layer){
-                layer.eachLayer(marker=>{
-                    const tooltip = marker.getTooltip();
-                    if(!tooltip) return;
-                    const content = tooltip.getContent();
-                    const countryMatch = content.match(/<b>Country:<\/b>\s*([^<]+)/);
-                    const gdprMatch = content.match(/<b>GDPR transfer basis:<\/b>\s*([^<]+)/);
-                    if(countryMatch && countryMatch[1] === country){
-                        countriesMap[country].gdpr = gdprMatch ? gdprMatch[1] : "Unknown";
-                    }
-                });
-            }
+    rows.forEach(d=>{
+        d.ips.forEach(ip=>{
+            const kind = isPublished(ip) ? "published" : "server";
+            if(user && kind === "server") return;
+            const codes = ip.countries.length ? ip.countries.map(c=>c.cc) : [""];
+            codes.forEach(cc=>entry(cc)[kind].add(ip.cidr));
+        });
+        if(!d.domain) return;
+        observationsFor(d, user).forEach(o=>{
+            const e = entry(o.cc || (o.evidence === "global" ? "global" : ""));
+            e.observed = true;
+            o.users.forEach(u=>e.users.add(u));
         });
     });
 
     // Muunna countriesMap arrayksi, jotta voidaan sortata
-    let countriesList = Object.keys(countriesMap).map(c => ({
-        country: c,
-        count: countriesMap[c].count,
-        gdpr: countriesMap[c].gdpr
-    }));
+    let countriesList = Object.entries(countriesMap).map(([key, e]) => {
+        const cc = key === "global" ? "" : key;
+        let observed = "";
+        if(e.observed){
+            if(user) observed = "Yes";
+            else observed = [...e.users].map(countryName).sort().join(", ") || "Not country-specific";
+        }
+        return {
+            country: key === "global" ? "No single location" : (cc ? countryName(cc) : "Unknown"),
+            published: e.published.size,
+            server: e.server.size,
+            observed: observed,
+            gdpr: (cc && countryInfo[cc].gdpr) || "Unknown"
+        };
+    });
 
     // Oletussorttaus: country A–Z
     if(!sortColumn){
@@ -458,29 +666,32 @@ function updateCountriesTable(filteredDomains){
         sortAsc = true;
     }
 
-    // Sorttaus käyttäen globaaleja sortColumn ja sortAsc
-    if(sortColumn){
-        countriesList.sort((a,b)=>{
-            let v1 = a[sortColumn], v2 = b[sortColumn];
-            if(typeof v1 === "string") v1=v1.toLowerCase();
-            if(typeof v2 === "string") v2=v2.toLowerCase();
-            if(v1 < v2) return sortAsc ? -1 : 1;
-            if(v1 > v2) return sortAsc ? 1 : -1;
-            return 0;
-        });
-    }
+    // Sorttaus globaalin sarakkeen mukaan; domaintaulukon sarakkeella järjestetään maan mukaan
+    countriesList.sort((a,b)=>{
+        const col = sortColumn in a ? sortColumn : "country";
+        let v1 = a[col], v2 = b[col];
+        if(typeof v1 === "string") v1=v1.toLowerCase();
+        if(typeof v2 === "string") v2=v2.toLowerCase();
+        if(v1 < v2) return sortAsc ? -1 : 1;
+        if(v1 > v2) return sortAsc ? 1 : -1;
+        return 0;
+    });
 
     // Rakenna HTML-taulukko
     let html = "<table><thead><tr>";
     html += th("country","Country");
-    html += th("count","IP Count");
+    html += th("published","Microsoft-Published IP Ranges");
+    if(!user) html += th("server","Observed by testing (Addresses)");
+    html += th("observed", user ? `Observed for Users in ${escapeHtml(countryName(user))}` : "Observed for Users in");
     html += th("gdpr","GDPR Transfer Basis");
     html += "</tr></thead><tbody>";
 
     countriesList.forEach(c=>{
         html += `<tr>
             <td>${c.country}</td>
-            <td>${c.count}</td>
+            <td>${c.published || "–"}</td>
+            ${user ? "" : `<td>${c.server || "–"}</td>`}
+            <td>${escapeHtml(c.observed || "–")}</td>
             <td>${c.gdpr}</td>
         </tr>`;
     });
@@ -496,10 +707,14 @@ function updateCountriesTable(filteredDomains){
 // ===============================
 // TABLE
 // ===============================
-function renderTable(list){
+function renderTable(list, user){
     let html = "<table><tr>";
     html += th("domain","Domain");
-    html += th("country","Country");
+    html += th("published","Countries of Microsoft-Published Ranges");
+    if(!user) html += th("server","Observed by testing");
+    html += th("observed", user ? `Observed for Users in ${escapeHtml(countryName(user))}` : "Observed: Test Countries");
+    html += th("azure","Azure Region");
+    html += th("hints","Response Header Hints");
     html += th("cat","Category");
     html += th("service","Service");
     html += th("notes","Notes");
@@ -511,7 +726,11 @@ function renderTable(list){
         const category = r.cat==="Default" ? "Default (dynamic IPs)" : r.cat;
         html += `<tr>
             <td>${r.domain}</td>
-            <td>${r.country}</td>
+            <td>${escapeHtml(r.published || "–")}</td>
+            ${user ? "" : `<td>${escapeHtml(r.server || "–")}</td>`}
+            <td>${escapeHtml(r.observed || "–")}</td>
+            <td>${escapeHtml(r.azure)}</td>
+            <td>${escapeHtml(r.hints)}</td>
             <td>${category}</td>
             <td>${r.service}</td>
             <td>${r.notes}</td>
@@ -521,6 +740,11 @@ function renderTable(list){
     html += "</table>";
     document.getElementById("domains").innerHTML = html;
     bindSortHandlers();
+}
+
+// Ulkoisilta palvelimilta tulevat arvot näytetään tekstinä
+function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c=>`&#${c.charCodeAt(0)};`);
 }
 
 // ===============================

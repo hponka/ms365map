@@ -1,84 +1,94 @@
 <?php
-ini_set('memory_limit','2048M');
+// Rakentaa SQLite-geoindeksin CSV-lähteistä: jokainen lähde säilytetään erillisenä
+if (PHP_SAPI !== 'cli') exit("Aja komentoriviltä.\n");
+if (!extension_loaded('gmp') || !extension_loaded('pdo_sqlite')) exit("Tarvitaan laajennukset gmp ja pdo_sqlite.\n");
 
-// Polut CSV:ihin
-$ip2File  = __DIR__ . "/../data/geo/ip2location.csv";      // IPv4
-$ip2File6 = __DIR__ . "/../data/geo/ip2location-ipv6.csv"; // IPv6 (numerot stringinä)
-$dbiFile  = __DIR__ . "/../data/geo/dbip.csv";             // IPv4 fallback
-$outFile  = __DIR__ . "/../data/geo/index.php";
+require __DIR__ . '/../lib/GeoLookup.php';
+set_time_limit(0);
 
-// Centroidit JSON
-$centroidsFile = __DIR__ . "/../data/geo/country_centroids.json";
-$centroids = file_exists($centroidsFile) ? json_decode(file_get_contents($centroidsFile), true) : [];
+$geoDir  = __DIR__ . "/../data/geo/";
+$outFile = $geoDir . "geo.sqlite";
+$tmpFile = $outFile . ".tmp";
 
-$index = [];
-
-// Helper funktio: normalize country code
-function normalizeCC($cc) {
-    $cc = strtoupper(substr($cc ?? '-',0,2));
-    return str_pad($cc,2,'-');
+// IP2Location antaa osoitteet desimaalilukuina
+function decToBin(string $dec, int $bytes): string {
+    return str_pad(gmp_export(gmp_init($dec, 10)), $bytes, "\0", STR_PAD_LEFT);
 }
 
-// --- IPv4 IP2Location ---
-if (($f = fopen($ip2File, "r")) !== false) {
+// lähde, tiedosto, muunnos: CSV-rivi → [alku, loppu] binäärinä tai null
+$files = [
+    ['ip2location', 'ip2location.csv', fn($r) => ctype_digit($r[0]) && ctype_digit($r[1])
+        ? [decToBin($r[0], 4), decToBin($r[1], 4)] : null],
+    ['ip2location', 'ip2location-ipv6.csv', fn($r) => ctype_digit($r[0]) && ctype_digit($r[1])
+        ? [decToBin($r[0], 16), decToBin($r[1], 16)] : null],
+    ['dbip', 'dbip.csv', function ($r) {
+        $s = @inet_pton($r[0]);
+        $e = @inet_pton($r[1]);
+        return $s !== false && $e !== false && strlen($s) === strlen($e) ? [$s, $e] : null;
+    }],
+];
+
+// Puuttuva lähde keskeyttää: vanhaa indeksiä ei korvata vajaalla
+foreach ($files as [, $name]) {
+    if (!is_readable($geoDir . $name)) exit("Lähdetiedosto puuttuu: {$geoDir}{$name}\n");
+}
+
+if (file_exists($tmpFile)) unlink($tmpFile);
+$db = new PDO('sqlite:' . $tmpFile);
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$db->exec('PRAGMA journal_mode = OFF');
+$db->exec('PRAGMA synchronous = OFF');
+GeoLookup::createSchema($db);
+
+$insert = $db->prepare('INSERT INTO ranges (source, family, start, stop, cc) VALUES (?, ?, ?, ?, ?)');
+$meta = [];
+
+$db->beginTransaction();
+foreach ($files as [$source, $name, $convert]) {
+    $f = fopen($geoDir . $name, "r");
+    $rows = 0;
     while (($r = fgetcsv($f)) !== false) {
         if (!isset($r[0], $r[1], $r[2])) continue;
-        if (!is_numeric($r[0]) || !is_numeric($r[1])) continue;
+        $range = $convert($r);
+        if ($range === null) continue;
 
-        $start = (int)$r[0];
-        $end   = (int)$r[1];
-        $cc    = normalizeCC($r[2]);
-
-        $index[] = ['s'=>$start, 'e'=>$end, 'cc'=>$cc];
+        $insert->bindValue(1, $source);
+        $insert->bindValue(2, strlen($range[0]) === 4 ? 4 : 6, PDO::PARAM_INT);
+        $insert->bindValue(3, $range[0], PDO::PARAM_LOB);
+        $insert->bindValue(4, $range[1], PDO::PARAM_LOB);
+        $insert->bindValue(5, strtoupper(trim($r[2])));
+        $insert->execute();
+        $rows++;
     }
     fclose($f);
+    if (!$rows) exit("Yhtään kelvollista riviä: $name\n");
+
+    $meta[$source]['rows'] = ($meta[$source]['rows'] ?? 0) + $rows;
+    $meta[$source]['date'] = max($meta[$source]['date'] ?? '', date('Y-m-d', filemtime($geoDir . $name)));
+    echo "$name: $rows riviä\n";
 }
 
-// --- IPv6 IP2Location ---
-if (($f = fopen($ip2File6, "r")) !== false) {
-    while (($r = fgetcsv($f)) !== false) {
-        if (!isset($r[0], $r[1], $r[2])) continue;
+$metaInsert = $db->prepare('INSERT INTO meta (source, file_date, rows, built) VALUES (?, ?, ?, ?)');
+foreach ($meta as $source => $m) $metaInsert->execute([$source, $m['date'], $m['rows'], date('c')]);
+$db->commit();
 
-        $start = trim($r[0]);
-        $end   = trim($r[1]);
-        $cc    = normalizeCC($r[2]);
-
-        // Varmistetaan, että arvo on numero-muotoinen string
-        if (!is_numeric($start) || !is_numeric($end)) continue;
-
-        $index[] = ['sVal'=>$start, 'eVal'=>$end, 'cc'=>$cc];
+// Haku olettaa, etteivät saman lähteen alueet mene päällekkäin
+foreach (array_keys($meta) as $source) {
+    foreach ([4, 6] as $family) {
+        $q = $db->query("SELECT start, stop FROM ranges WHERE source = " . $db->quote($source)
+            . " AND family = $family ORDER BY start");
+        $prev = null;
+        while ($r = $q->fetch(PDO::FETCH_NUM)) {
+            if (strcmp($r[1], $r[0]) < 0 || ($prev !== null && strcmp($r[0], $prev) <= 0)) {
+                exit("Päällekkäinen tai virheellinen alue: $source IPv$family " . inet_ntop($r[0]) . "\n");
+            }
+            $prev = $r[1];
+        }
+        $q->closeCursor();
     }
-    fclose($f);
 }
 
-// --- DB-IP IPv4 fallback ---
-if (($f = fopen($dbiFile, "r")) !== false) {
-    while (($r = fgetcsv($f)) !== false) {
-        if (!isset($r[0], $r[1], $r[2])) continue;
-
-        $start = ip2long($r[0]);
-        $end   = ip2long($r[1]);
-        if ($start === false || $end === false) continue;
-
-        $cc = normalizeCC($r[2]);
-        $index[] = ['s'=>$start, 'e'=>$end, 'cc'=>$cc];
-    }
-    fclose($f);
-}
-
-// Sortataan IPv4 int ja IPv6 string oikein
-usort($index, function($a, $b) {
-    $aVal = $a['s'] ?? $a['sVal'];
-    $bVal = $b['s'] ?? $b['sVal'];
-
-    if (is_int($aVal) && is_int($bVal)) return $aVal <=> $bVal;
-    return bccomp((string)$aVal, (string)$bVal);
-});
-
-// Tallennetaan PHP-taulukkona
-file_put_contents($outFile, "<?php\nreturn " . var_export([
-    'ipIndex' => $index,
-    'centroids' => $centroids
-], true) . ";\n");
+$q = $insert = $metaInsert = $db = null; // suljetaan ennen uudelleennimeämistä (Windows)
+if (!rename($tmpFile, $outFile)) exit("Indeksin korvaaminen epäonnistui, uusi indeksi: $tmpFile\n");
 
 echo "Index built successfully: $outFile\n";

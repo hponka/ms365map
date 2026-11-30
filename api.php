@@ -15,34 +15,52 @@ if(file_exists($cacheResult)) {
 require __DIR__.'/lib/GeoLookup.php';
 $geo = new GeoLookup();
 
+// Lisätiedot: Azure Service Tags ja HTTP-otsakevihjeet (scripts/-hakemiston skriptit)
+require __DIR__.'/lib/ServiceTags.php';
+$serviceTags = new ServiceTags();
+require __DIR__.'/lib/ServiceAreas.php';
+$serviceAreas = new ServiceAreas($geo, $serviceTags);
+$probeFile = __DIR__ . "/data/cache/header_probe.json";
+$probes = file_exists($probeFile)
+    ? (json_decode(file_get_contents($probeFile), true)['hosts'] ?? [])
+    : [];
+
 $dir = __DIR__ . "/data/raw/";
-$cacheFile = __DIR__ . "/data/cache/geo_cache.json";
 
 // Luodaan kansiot, jos ei ole
 if (!is_dir($dir)) mkdir($dir, 0755, true);
-if (!is_dir(dirname($cacheFile))) mkdir(dirname($cacheFile), 0755, true);
+if (!is_dir(dirname($cacheResult))) mkdir(dirname($cacheResult), 0755, true);
 
-ini_set('memory_limit','5048M');
+ini_set('memory_limit','512M');
 set_time_limit(200);
 
 $files = glob($dir."*.json");
 
-$cache = [];
 $result = [];
+$countries = []; // maakoodi => koordinaatit, nimi ja GDPR-peruste (kerran koko tulokseen)
 
+// Yhden CIDR-alueen tai osoitteen tulosrivi
+function locate(string $cidr, GeoLookup $geo, ServiceTags $serviceTags, array &$countries): array {
+    static $cache = [];
 
-// Ladataan välimuisti levylta
-if(file_exists($cacheFile)) {
-    $cache = json_decode(file_get_contents($cacheFile), true) ?: [];
-}
+    if (!isset($cache[$cidr])) {
+        $found = $geo->find($cidr);
 
-function locate($ip, $geo, &$cache){
-    $ip = explode("/",$ip)[0];
+        foreach ($found['countries'] ?? [] as $c) {
+            $countries[$c['cc']] = $geo->country($c['cc']);
+        }
 
-    if(isset($cache[$ip])) return $cache[$ip];
+        $cache[$cidr] = [
+            "cidr" => $cidr,
+            // geo = suurimman osuuden maa
+            "geo" => $found ? $countries[$found['countries'][0]['cc']] : null,
+            "source" => $found['source'] ?? null,
+            "countries" => $found['countries'] ?? [],
+            "azure" => $serviceTags->find($cidr)
+        ];
+    }
 
-    $res = $geo->find($ip);
-    return $cache[$ip] = $res;
+    return $cache[$cidr];
 }
 
 function resolveDomainToIP($domain, $maxDepth = 5, $cacheTime = 3600) {
@@ -131,11 +149,7 @@ foreach ($files as $file) {
         if (!empty($row["ips"])) {
 
             foreach ($row["ips"] as $ip) {
-                $pos = locate($ip,$geo,$cache);
-                $ips[] = [
-                    "cidr"=>$ip,
-                    "geo"=>$pos
-                ];
+                $ips[] = locate($ip,$geo,$serviceTags,$countries);
             }
 
         } else if (!empty($row["urls"])) {
@@ -143,11 +157,7 @@ foreach ($files as $file) {
             foreach($row["urls"] as $url){
                 $resolvedIPs = resolveDomainToIP($url);
                 foreach($resolvedIPs as $ip){
-                    $pos = locate($ip,$geo,$cache);
-                    $ips[] = [
-                        "cidr"=>$ip,
-                        "geo"=>$pos
-                    ];
+                    $ips[] = locate($ip,$geo,$serviceTags,$countries);
                 }
             }
         }
@@ -166,23 +176,24 @@ foreach ($files as $file) {
             "udp" => $row["udpPorts"] ?? "",
 
             "urls" => $row["urls"] ?? [],
-            "ips" => $ips
+            "ips" => $ips,
+            "probes" => (object)array_intersect_key($probes, array_flip(array_map('strtolower', $row["urls"] ?? [])))
         ];
     }
+
+    // Mahdolliset sijainnit palvelualueittain (eri maiden DNS-havainnot)
+    $dataset["areas"] = $serviceAreas->build($dataset["endpoints"], $countries);
 
     $result[] = $dataset;
 }
 
-// Tallennetaan välimuisti levylle
-file_put_contents($cacheFile, json_encode($cache, JSON_PRETTY_PRINT));
-
-// Koko tulos välimuistiin
-file_put_contents($cacheResult, json_encode([
+$json = json_encode([
     "generated" => date("c"),
-    "datasets" => $result
-], JSON_PRETTY_PRINT));
-
-echo json_encode([
-    "generated" => date("c"),
+    "countries" => (object)$countries,
     "datasets" => $result
 ], JSON_PRETTY_PRINT);
+
+// Koko tulos välimuistiin
+file_put_contents($cacheResult, $json);
+
+echo $json;

@@ -65,5 +65,19 @@
     "category": "Default",
     "required": true,
     "notes": ""
+  },
+  {
+    "id": 6,
+    "serviceArea": "Skype",
+    "serviceAreaDisplayName": "Microsoft Teams",
+    "ips": [
+      "86.232.16.0/20",
+      "2a01:dfff:420::/43"
+    ],
+    "udpPorts": "3478,3479,3480,3481",
+    "expressRoute": false,
+    "category": "Optimize",
+    "required": true,
+    "notes": ""
   }
 ]

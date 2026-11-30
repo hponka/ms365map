@@ -65,5 +65,19 @@
     "category": "Default",
     "required": true,
     "notes": "Microsoft static content (excluding customer generated content) hosted on CDNs "
+  },
+  {
+    "id": 41,
+    "serviceArea": "Skype",
+    "serviceAreaDisplayName": "Microsoft Teams",
+    "ips": [
+      "142.221.16.0/20",
+      "2a07:3040:420::/43"
+    ],
+    "udpPorts": "3478,3479,3480,3481",
+    "expressRoute": false,
+    "category": "Optimize",
+    "required": true,
+    "notes": ""
   }
 ]

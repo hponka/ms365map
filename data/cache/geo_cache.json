@@ -5465,5 +5465,1447 @@
         "cc": "US",
         "country": "United States",
         "gdpr": "Data protection framework"
+    },
+    "52.110.18.138": {
+        "lat": 23.424076,
+        "lon": 53.847818,
+        "cc": "AE",
+        "country": "United Arab Emirates",
+        "gdpr": "Need for TIA"
+    },
+    "2603:1063:2001:2d0b::365:ff1": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:28::23": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:28::7": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:28::a": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:28::d": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:28::5": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:28::1c": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "42.159.35.81": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "42.159.163.121": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "42.159.163.112": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "42.159.163.113": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "2406:e500:4060:101::365:c0": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "2406:e500:4060::365:c0": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "2406:e500:4060:301::365:c0": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "2406:e500:4060:100::365:c0": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "2.23.90.117": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:582::38f3": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:585::38f3": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "98.66.133.184": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "2603:1020:805:3::402": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "159.27.20.1": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "42.159.163.11": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "42.159.35.11": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "42.159.34.120": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "159.27.205.177": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "52.131.157.187": {
+        "lat": 35.8617,
+        "lon": 104.1954,
+        "cc": "CN",
+        "country": "China",
+        "gdpr": "Need for TIA"
+    },
+    "86.232.16.0": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "2a01:dfff:420::": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "142.221.16.0": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "2a07:3040:420::": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "23.103.242.141": {
+        "lat": 23.424076,
+        "lon": 53.847818,
+        "cc": "AE",
+        "country": "United Arab Emirates",
+        "gdpr": "Need for TIA"
+    },
+    "23.103.242.131": {
+        "lat": 23.424076,
+        "lon": 53.847818,
+        "cc": "AE",
+        "country": "United Arab Emirates",
+        "gdpr": "Need for TIA"
+    },
+    "2603:1061:1600:2d03::365:c0": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1061:1600:2d0b::365:c0": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "52.178.17.239": {
+        "lat": 52.1326,
+        "lon": 5.2913,
+        "cc": "NL",
+        "country": "Netherlands",
+        "gdpr": "EU"
+    },
+    "74.151.238.101": {
+        "lat": 55.378051,
+        "lon": -3.435973,
+        "cc": "GB",
+        "country": "United Kingdom",
+        "gdpr": "Adequacy decision"
+    },
+    "2a02:26f0:9500:f9c::40dc": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:f99::40dc": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "20.190.147.4": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.147.10": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.147.12": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:108::8": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "2603:1027:1:108::d": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "40.98.16.98": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.126": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.74": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.106": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.90": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.75": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::4b": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:c11:919::2": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::26": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:c11:916::2": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::66": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:2::4": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::2": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "52.123.245.106": {
+        "lat": -14.235004,
+        "lon": -51.92528,
+        "cc": "BR",
+        "country": "Brazil",
+        "gdpr": "Adequacy decision"
+    },
+    "2603:1063:7:10b::365:7ea3": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1063:7:10a::365:7ea3": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "52.111.229.20": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2603:1036:2404:1::56": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.97.230.178": {
+        "lat": 60.472,
+        "lon": 8.4689,
+        "cc": "NO",
+        "country": "Norway",
+        "gdpr": "ETA"
+    },
+    "40.98.16.102": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::52": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::62": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:c0f:1017::2": {
+        "lat": 60.472,
+        "lon": 8.4689,
+        "cc": "NO",
+        "country": "Norway",
+        "gdpr": "ETA"
+    },
+    "52.110.19.77": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.110.19.74": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.110.19.72": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.110.19.71": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2603:1063:2001:2a0e::365:ff1": {
+        "lat": 60.472,
+        "lon": 8.4689,
+        "cc": "NO",
+        "country": "Norway",
+        "gdpr": "ETA"
+    },
+    "2603:1063:2001:2a05::365:ff1": {
+        "lat": 60.472,
+        "lon": 8.4689,
+        "cc": "NO",
+        "country": "Norway",
+        "gdpr": "ETA"
+    },
+    "2603:1063:2001:2a0a::365:ff1": {
+        "lat": 60.472,
+        "lon": 8.4689,
+        "cc": "NO",
+        "country": "Norway",
+        "gdpr": "ETA"
+    },
+    "2603:1063:2001:2a0f::365:ff1": {
+        "lat": 60.472,
+        "lon": 8.4689,
+        "cc": "NO",
+        "country": "Norway",
+        "gdpr": "ETA"
+    },
+    "52.109.68.70": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "2603:1026:2400::49": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "52.109.156.7": {
+        "lat": 46.818188,
+        "lon": 8.227512,
+        "cc": "CH",
+        "country": "Switzerland",
+        "gdpr": "Adequacy decision"
+    },
+    "2603:1026:240b::2": {
+        "lat": 46.818188,
+        "lon": 8.227512,
+        "cc": "CH",
+        "country": "Switzerland",
+        "gdpr": "Adequacy decision"
+    },
+    "52.109.20.20": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2603:1030:b:a::7": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2.22.145.90": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2.22.145.93": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:9::1749:404": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:9::1749:40c": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "4.208.178.83": {
+        "lat": 53.4129,
+        "lon": -8.2439,
+        "cc": "IE",
+        "country": "Ireland",
+        "gdpr": "EU"
+    },
+    "52.111.243.5": {
+        "lat": 52.1326,
+        "lon": 5.2913,
+        "cc": "NL",
+        "country": "Netherlands",
+        "gdpr": "EU"
+    },
+    "2603:1026:2405:1::5f": {
+        "lat": 52.1326,
+        "lon": 5.2913,
+        "cc": "NL",
+        "country": "Netherlands",
+        "gdpr": "EU"
+    },
+    "2001:489a:2200:581::2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2001:489a:2200:70b::2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2001:489a:2200:5d8::2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "131.253.86.150": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "131.253.86.166": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "131.253.86.182": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "131.253.86.134": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "40.66.16.194": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "40.66.16.2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "40.66.16.130": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2a02:26f0:9500:585::2c1a": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:58a::2c1a": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1063:2001:2d0a::365:ff1": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "50.85.242.216": {
+        "lat": 52.1326,
+        "lon": 5.2913,
+        "cc": "NL",
+        "country": "Netherlands",
+        "gdpr": "EU"
+    },
+    "20.140.147.201": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2001:489a:3403::5e2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.245.128.78": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "40.66.17.130": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "20.141.10.214": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2001:489a:3604::7c2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "20.140.137.186": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.172.98": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.223.2": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.228.130": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.214.50": {
+        "lat": 56.130366,
+        "lon": -106.346771,
+        "cc": "CA",
+        "country": "Canada",
+        "gdpr": "Adequacy decision"
+    },
+    "52.96.111.82": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.222.194": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.91.34": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.96.229.242": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "4.255.203.141": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "65.55.93.60": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2.23.88.56": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:e80:18c::611": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:e80:186::611": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1061:14:c0::1": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2001:2030:22::210:ab21": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:22::3e73:fd31": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "204.79.197.212": {
+        "lat": 56.130366,
+        "lon": -106.346771,
+        "cc": "CA",
+        "country": "Canada",
+        "gdpr": "Adequacy decision"
+    },
+    "2620:1ec:c11::212": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "20.112.250.133": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "20.236.44.162": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "20.70.246.20": {
+        "lat": -25.274398,
+        "lon": 133.775136,
+        "cc": "AU",
+        "country": "Australia",
+        "gdpr": "Need for TIA"
+    },
+    "20.76.201.171": {
+        "lat": 52.1326,
+        "lon": 5.2913,
+        "cc": "NL",
+        "country": "Netherlands",
+        "gdpr": "EU"
+    },
+    "20.231.239.246": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "13.107.228.36": {
+        "lat": 56.130366,
+        "lon": -106.346771,
+        "cc": "CA",
+        "country": "Canada",
+        "gdpr": "Adequacy decision"
+    },
+    "2620:1ec:4a::36": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "104.210.14.0": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2a02:26f0:9500:1386::882": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:138a::882": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:1389::353e": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:139f::353e": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "20.119.0.28": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "40.112.243.53": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "52.178.167.109": {
+        "lat": 53.4129,
+        "lon": -8.2439,
+        "cc": "IE",
+        "country": "Ireland",
+        "gdpr": "EU"
+    },
+    "40.84.199.233": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "150.171.84.34": {
+        "lat": 56.130366,
+        "lon": -106.346771,
+        "cc": "CA",
+        "country": "Canada",
+        "gdpr": "Adequacy decision"
+    },
+    "2603:1061:11::34": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "204.79.197.219": {
+        "lat": 56.130366,
+        "lon": -106.346771,
+        "cc": "CA",
+        "country": "Canada",
+        "gdpr": "Adequacy decision"
+    },
+    "80.239.137.163": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.171": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.153": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.168": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.161": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.160": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.154": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.162": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "80.239.137.155": {
+        "lat": 51.1657,
+        "lon": 10.4515,
+        "cc": "DE",
+        "country": "Germany",
+        "gdpr": "EU"
+    },
+    "2001:2030:21::50ef:8988": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21::50ef:8991": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21::50ef:8990": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21::50ef:8992": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21::50ef:8989": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "20.190.147.7": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.177.147": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.177.83": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.177.20": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.177.149": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.147.1": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "20.190.147.2": {
+        "lat": 46.2276,
+        "lon": 2.2137,
+        "cc": "FR",
+        "country": "France",
+        "gdpr": "EU"
+    },
+    "204.152.18.236": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "40.98.16.14": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.134": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.104.62.194": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.118": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "40.98.16.54": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::82": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1026:900:29::3d": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:1097::26ad": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:10af::26ad": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "52.109.146.7": {
+        "lat": 51.9194,
+        "lon": 19.1451,
+        "cc": "PL",
+        "country": "Poland",
+        "gdpr": "EU"
+    },
+    "2603:1063:2428::6": {
+        "lat": 51.9194,
+        "lon": 19.1451,
+        "cc": "PL",
+        "country": "Poland",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:584::26ad": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:589::26ad": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "216.117.57.240": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "3.170.42.84": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "3.170.42.97": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "3.170.42.113": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "3.170.42.33": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "69.58.187.40": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "209.131.162.145": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2620:74:14:3000::40": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2620:74:10:2900::45": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2001:2030:21:1a7::21cc": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21:1b5::21cc": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21:19f::21cc": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21:1ab::21cc": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2001:2030:21:1a4::21cc": {
+        "lat": 20.5937,
+        "lon": 78.9629,
+        "cc": "IN",
+        "country": "India",
+        "gdpr": "Need for TIA"
+    },
+    "2.23.90.89": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:1391::356e": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:139f::356e": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2a02:26f0:9500:1382::356e": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1020:201:10::10f": {
+        "lat": 52.1326,
+        "lon": 5.2913,
+        "cc": "NL",
+        "country": "Netherlands",
+        "gdpr": "EU"
+    },
+    "2603:1030:c02:8::14": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2603:1030:b:3::152": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2603:1030:20e:3::23c": {
+        "lat": 39.828175,
+        "lon": -98.5795,
+        "cc": "US",
+        "country": "United States",
+        "gdpr": "Data protection framework"
+    },
+    "2603:1010:3:3::5b": {
+        "lat": -25.274398,
+        "lon": 133.775136,
+        "cc": "AU",
+        "country": "Australia",
+        "gdpr": "Need for TIA"
+    },
+    "2603:1061:1600:2d08::365:c0": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
+    },
+    "2603:1061:1600:2d00::365:c0": {
+        "lat": 60.1282,
+        "lon": 18.6435,
+        "cc": "SE",
+        "country": "Sweden",
+        "gdpr": "EU"
     }
 }
